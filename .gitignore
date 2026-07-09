@@ -1,0 +1,11 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.swp
+
+# The LongMemEval dataset is never redistributed here (see results/dataset.md).
+longmemeval_*.json
+*.jsonl.gz
+
+# Transient resume files, if any bundle is staged with them
+*.progress.jsonl
