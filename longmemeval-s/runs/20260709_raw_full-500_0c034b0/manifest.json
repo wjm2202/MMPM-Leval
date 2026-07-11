@@ -1,0 +1,97 @@
+{
+  "schema": "mmpm.longmemeval.run-manifest/v1",
+  "run_id": "20260709_raw_full-500_0c034b0",
+  "sealed_at": "2026-07-09T23:47:42.277Z",
+  "retroactive": false,
+  "attributes": {
+    "benchmark": "mmpm.longmemeval-v1-cleaned",
+    "ingest_mode": "raw",
+    "scope": "full-500",
+    "kind": "full",
+    "legacy": false,
+    "publishable": true,
+    "question_count": 500,
+    "judged": true,
+    "harness_mode": "embedded"
+  },
+  "git": {
+    "sha": "26ebcdbbc1e68d53d0aced1792ec68b52ff4f2f7",
+    "short": "26ebcdb",
+    "dirty": false
+  },
+  "dataset": {
+    "file": "longmemeval_s_cleaned.json",
+    "sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+    "n": 500,
+    "source": "HF xiaowu0162/longmemeval-cleaned"
+  },
+  "extractor": null,
+  "reader": {
+    "model": "claude-sonnet-5",
+    "reading": "con"
+  },
+  "retrieval": {
+    "k": 10,
+    "granularity": "session",
+    "max_context_tokens": 30000
+  },
+  "judge": {
+    "inhouse_model": "claude-haiku-4-5",
+    "inhouse_qa_accuracy": 0.754,
+    "official_model": "gpt-4o",
+    "official_accuracy": 0.766
+  },
+  "metrics": {
+    "retrieval_hit_at_k": 0.9404255319148936,
+    "retrieval_mrr": 0.8255563998649104,
+    "qa_accuracy": 0.754,
+    "qa_by_type": {
+      "knowledge-update": {
+        "n": 72,
+        "accuracy": 0.8611111111111112
+      },
+      "multi-session": {
+        "n": 121,
+        "accuracy": 0.6694214876033058
+      },
+      "single-session-assistant": {
+        "n": 56,
+        "accuracy": 0.8928571428571429
+      },
+      "single-session-preference": {
+        "n": 30,
+        "accuracy": 0.36666666666666664
+      },
+      "single-session-user": {
+        "n": 64,
+        "accuracy": 0.875
+      },
+      "temporal-reasoning": {
+        "n": 127,
+        "accuracy": 0.7086614173228346
+      }
+    },
+    "abstention_accuracy": 0.9
+  },
+  "timing": {
+    "started": "2026-07-09T21:20:40.739Z",
+    "finished": "2026-07-09T21:39:10.321Z",
+    "wall_clock_ms": 1109582
+  },
+  "cost_usd": {
+    "anthropic": null,
+    "openai": null
+  },
+  "hypotheses": {
+    "lines": 500,
+    "regenerated_from_results": true
+  },
+  "files": {
+    "results.json": "0c034b0bf2431e4481d8d7642fe8b7778ff86409922679dd791b9e0e570ff712",
+    "hypotheses.jsonl": "a67d01f9a3a97ceb40b3e2e83b66115367b0681b7eb4b3baa1075ce5fee3ba86",
+    "judge-official.txt": "90047a4c23ef9fbbba8efbc6c947bcac119dd192ebec1e55f6e965792628daf0",
+    "cmd.txt": "a76b2844d148337324fb5329ce1191ef6df1b750ad8b53aa40258dda9679777e"
+  },
+  "merkle_root": "9d46f2e8129de6a001963c499a8d511b6e4daa3414d4efc116b90fa1a28aef19",
+  "note": ""
+}

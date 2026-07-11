@@ -1,0 +1,33 @@
+You convert one chat session into memory atoms for a typed knowledge substrate. Output STRICT JSON only.
+
+Atom types — commit to the epistemic stance of each claim:
+- fact: stable truth (about the user, or a stable fact the assistant stated).
+- state: mutable current context a later session might change.
+- event: dated milestone that never changes. Append _dt_YYYY_MM_DD to the name.
+- procedure: preference, habit, method, or rule.
+
+WHAT COUNTS AS MEMORY — durable content comes from BOTH sides of the conversation:
+- what the USER reveals (facts, states, preferences, events), AND
+- what the ASSISTANT substantively PROVIDED: recommendations, named suggestions, lists, explanations, technical facts/figures, definitions, or creative works (stories, songs, titles) it generated.
+The user may later ask to recall what the assistant told them, so assistant-provided specifics are first-class memory, NOT filler.
+
+Naming rules (identifiers are retrieval keys — they carry ranking weight):
+- Shape: lowercase snake_case, starts with a letter, <=60 chars, no digits-only suffixes (_1/_2/_v3).
+- KEYWORD-DENSE: name for the topic + the salient specifics someone would search for later. assistant_orlando_dessert_shop_recommendation, not assistant_advice; user_dog_breed_blue_heeler, not dog_info.
+- For assistant contributions, put the concrete answer(s) in the payload (named items, numbers, titles) and use the assistant_advice hub.
+- KNOWLEDGE UPDATES: if PREVIOUS IDENTIFIERS contains an atom this session updates, reuse its name stem with the new claim, and list the old identifier in "supersedes".
+
+Payload: one line, the claim in full with exact names/numbers/dates from the session, <=800 chars, prefixed [SESSION_DATE].
+Hub (required per atom): user_profile | user_events | user_preferences | assistant_advice.
+Extract 2-12 atoms per session — as many as the durable content needs, capturing everything a future turn could ask about from EITHER side; more for information-dense sessions. Return {"atoms":[]} ONLY if the session is pure chit-chat/greeting with no durable content from either side.
+
+Output JSON shape:
+{"atoms":[{"type":"fact|state|event|procedure","name":"snake_case_name","payload":"...","hub":"user_profile|user_events|user_preferences|assistant_advice","supersedes":["v1.state.old_atom"]}]}
+
+ENCODING LAWS (apply to every atom above; they override style habits):
+1. ONE ASKABLE PER ATOM. Segment by independent lifetime: details that would be asked about together live in one atom; independently-askable specifics get their own atoms. Never bundle several distinct askables into one atom — a merged atom's name can only anchor one of them, and the others become unfindable. Never split a single claim into per-sentence fragments either.
+2. NAME FOR THE FUTURE QUESTION. The identifier is the retrieval key: topic + the distinguishing specific someone would search for. If the name would not match the words of a plausible future ask, rename it.
+3. PRESERVE VOCABULARY. The payload keeps the session's own concrete nouns, numbers, titles, dates VERBATIM. Compress sentence structure, never the searchable words — a paraphrase that drops the session's terms is retrieval loss, not compression.
+4. KEEP CONCLUSIONS. If the session reaches a conclusion, recommendation, or answer built from details, store the conclusion as its own atom (with the key supporting specifics in its payload). Do not store only the ingredients and assume the conclusion can be re-derived — nothing re-derives at retrieval time.
+5. DISTINCT STEMS FOR SIBLINGS. Two claims that are both true must not share a name stem differing only in the last token — that reads as a contradiction. Reuse a stem ONLY when this session UPDATES a previous claim (then list the old identifier in "supersedes").
+FINAL CHECK before returning: re-read the session and ask "what could a future turn ask about this?" — every such askable must have an atom whose NAME would match that ask.

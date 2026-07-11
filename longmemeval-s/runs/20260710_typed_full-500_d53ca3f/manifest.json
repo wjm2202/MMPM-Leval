@@ -1,0 +1,102 @@
+{
+  "schema": "mmpm.longmemeval.run-manifest/v1",
+  "run_id": "20260710_typed_full-500_d53ca3f",
+  "sealed_at": "2026-07-10T19:39:32.674Z",
+  "retroactive": false,
+  "attributes": {
+    "benchmark": "mmpm.longmemeval-v1-cleaned",
+    "ingest_mode": "typed",
+    "scope": "full-500",
+    "kind": "full",
+    "legacy": false,
+    "publishable": true,
+    "question_count": 500,
+    "judged": true,
+    "harness_mode": "embedded"
+  },
+  "git": {
+    "sha": "00843c27a0ddc2ae580fbb30cf0782d0b9f355f2",
+    "short": "00843c2",
+    "dirty": false
+  },
+  "dataset": {
+    "file": "longmemeval_s_cleaned.json",
+    "sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+    "n": 500,
+    "source": "HF xiaowu0162/longmemeval-cleaned"
+  },
+  "extractor": {
+    "prompt_version": "v1",
+    "prompt_sha256": "d6f2e5bd6dcc62338d32682f429bdac86c2932bbe2757b363bf8001570ab002b",
+    "source": "imported-constant@v1"
+  },
+  "reader": {
+    "model": "claude-sonnet-5",
+    "reading": "con"
+  },
+  "retrieval": {
+    "k": 10,
+    "granularity": "session",
+    "max_context_tokens": 30000
+  },
+  "judge": {
+    "inhouse_model": "claude-haiku-4-5",
+    "inhouse_qa_accuracy": 0.754,
+    "official_model": "gpt-4o",
+    "official_accuracy": 0.766
+  },
+  "metrics": {
+    "retrieval_hit_at_k": 0.9148936170212766,
+    "retrieval_mrr": 0.8174577845322526,
+    "qa_accuracy": 0.754,
+    "qa_by_type": {
+      "knowledge-update": {
+        "n": 72,
+        "accuracy": 0.8611111111111112
+      },
+      "multi-session": {
+        "n": 121,
+        "accuracy": 0.7933884297520661
+      },
+      "single-session-assistant": {
+        "n": 56,
+        "accuracy": 0.5535714285714286
+      },
+      "single-session-preference": {
+        "n": 30,
+        "accuracy": 0.3333333333333333
+      },
+      "single-session-user": {
+        "n": 64,
+        "accuracy": 0.828125
+      },
+      "temporal-reasoning": {
+        "n": 127,
+        "accuracy": 0.7559055118110236
+      }
+    },
+    "abstention_accuracy": 0.9666666666666667
+  },
+  "timing": {
+    "started": "2026-07-10T00:48:27.126Z",
+    "finished": "2026-07-10T13:00:08.604Z",
+    "wall_clock_ms": 43901478
+  },
+  "cost_usd": {
+    "anthropic": null,
+    "openai": null
+  },
+  "hypotheses": {
+    "lines": 500,
+    "regenerated_from_results": true
+  },
+  "files": {
+    "results.json": "d53ca3f1422c89d1dec14a5509d6391cf911d4600f9182201bb153842a654796",
+    "hypotheses.jsonl": "c72272c4c25ddec1c8275923cb0f53d0519f69bdd0d7d13a729187fc016abb58",
+    "extractor_prompt.txt": "d6f2e5bd6dcc62338d32682f429bdac86c2932bbe2757b363bf8001570ab002b",
+    "judge-official.txt": "143ccc038892c329bb809508655c0fe2fae687cf9907126a35376fbda5caf557",
+    "cmd.txt": "2fa8f5be8dcecba17a704a553170956ab0ba8c8718d55337642e80dda72dc5d4"
+  },
+  "merkle_root": "7e240b3fc651250ebc357fc32374bf8d24b61c4ff4471b6bb19b3614999fad83",
+  "note": ""
+}
