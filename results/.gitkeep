@@ -1,3 +1,0 @@
-# Publishable run bundles land here, written by:
-#   npm run lme:lifecycle -- --only publish --publish --submission-dir <path-to-this-repo>/results
-# (only runs with attributes.publishable === true are included).
